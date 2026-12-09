@@ -6,18 +6,10 @@ import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.ReplyKeyboard;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.ReplyKeyboardRemove;
 
-/**
- * Управляет состоянием диалога и обработкой нажатий кнопок пользователя.
- */
 @Component
 public class BotMenuHandler {
 
-    /**
-     * Ответ обработчика: текст сообщения и клавиатура.
-     *
-     * @param text     текст ответа
-     * @param keyboard клавиатура или {@code null} / {@link ReplyKeyboardRemove}
-     */
+
     public record BotReply(String text, ReplyKeyboard keyboard) { }
 
     private enum Step {
@@ -43,13 +35,6 @@ public class BotMenuHandler {
         this.keyboard = keyboard;
     }
 
-    /**
-     * Обрабатывает текст сообщения или нажатие кнопки.
-     *
-     * @param chatId идентификатор чата
-     * @param text   текст сообщения
-     * @return ответ бота с клавиатурой
-     */
     public BotReply handleText(Long chatId, String text) {
         String trimmed = text == null ? "" : text.trim();
         UserSession session = sessions.computeIfAbsent(chatId, id -> new UserSession());
